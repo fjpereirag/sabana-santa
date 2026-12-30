@@ -4,7 +4,7 @@ Página interactiva: https://fjpereirag.github.io/sabana-santa/
 
 Aplica a una fotografía real de la Síndone una ley que relaciona la claridad de la imagen con la distancia entre el cuerpo y la tela. De ahí salen el relieve, los dibujos, el corte lateral y el cuerpo en 3D. La forma de la tela es calculada. La propia página explica qué procede de la foto y qué es suposición.
 
-La página es un único archivo, `index.html`, sin dependencias. Los vídeos del vuelo están en `vuelo/`: uno narrado, otro como nube de puntos (al modo de un LiDAR) y otro como tomografía. Los dos últimos son simulaciones, no escaneos reales. Todos están en vertical y en horizontal.
+La página es un único archivo, `index.html`, sin dependencias. Los vídeos del vuelo están en `vuelo/`: uno narrado, otro como nube de puntos (al modo de un LiDAR) y otro como tomografía. Estos dos últimos son simulaciones, no escaneos reales. «De un hilo a un rostro» es una pieza sin voz que recrea el tejido, el incendio y la aparición del rostro. Todos están en vertical y en horizontal.
 
 ## Fotografía
 
