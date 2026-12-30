@@ -16,6 +16,9 @@ h2{font-size:1.75rem;margin:64px 0 8px}
 p{max-width:68ch;margin:0 0 16px}
 .suave{color:var(--suave)}
 canvas{display:block;max-width:100%}
+.vuelo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;align-items:center;margin-top:20px}
+.vuelo video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:4px}
+@media(max-width:760px){.vuelo{grid-template-columns:1fr;gap:20px}}
 #lienzo{width:100%;height:auto;margin-top:8px}
 .barra{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:16px 0}
 button{font:inherit;font-size:.95rem;color:var(--texto);background:transparent;border:1px solid var(--linea);border-radius:4px;padding:7px 14px;cursor:pointer}
@@ -70,6 +73,16 @@ a{color:var(--lino)}
   <label>Tensión de la tela <output id="oT"></output><input autocomplete="off" type="range" id="T" min="0.1" max="3" step="0.05" value="2"><small>Más tensión: la tela toca menos.</small></label>
   <label>Alcance de la imagen <output id="oD"></output><input autocomplete="off" type="range" id="D" min="1" max="8" step="0.1" value="3.7"><small>Distancia a la que el color llega a cero.</small></label>
   <label>Difusión <output id="oB"></output><input autocomplete="off" type="range" id="B" min="0" max="2" step="0.1" value="0.6"><small>Borrosidad propia de la impresión.</small></label>
+</div>
+
+<h2>Vuelo sobre la Sábana</h2>
+<div class="vuelo">
+<video controls playsinline preload="none" width="1080" height="1920" poster="vuelo/portada.jpg" src="vuelo/vuelo_sabana.mp4" aria-label="Vuelo sobre la tela y a través de sus capas: tela superior, cuerpo y tela inferior. Dura 66 segundos y lleva música, sin voz"></video>
+<div>
+<p>Un minuto de vuelo a ras de la tela. El positivo pasa a negativo y aparece el rostro; después la tela se dobla sobre el cuerpo y la cámara atraviesa las capas: tela, cuerpo y tela.</p>
+<p>La tela, el rostro y el relieve proceden de la fotografía. El volumen general, el contorno, los costados y la caída de la tela son calculados. Los hilos que se abren y la luz son un recurso visual.</p>
+<p class="suave">Las zonas punteadas son las quemadas, sin datos. La sangre y las manchas también dan relieve, aunque no sean forma del cuerpo.</p>
+</div>
 </div>
 
 <h2>¿Se parece a la tela real?</h2>
