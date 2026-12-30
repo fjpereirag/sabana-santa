@@ -19,6 +19,7 @@ canvas{display:block;max-width:100%}
 .vuelo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;align-items:center;margin-top:20px}
 .vuelo.ancho{grid-template-columns:1fr;gap:20px}.vuelo.ancho video{aspect-ratio:16/9}
 .vuelo video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:4px}
+@media(min-width:761px){[data-vuelo=h]{margin-left:16px}}
 @media(max-width:760px){.vuelo{grid-template-columns:1fr;gap:20px}}
 #lienzo{width:100%;height:auto;margin-top:8px}
 .barra{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:16px 0}
@@ -78,21 +79,28 @@ a{color:var(--lino)}
 
 <h2>Vuelo sobre la Sábana</h2>
 <div class="barra">
+  <button data-estilo="sabana" aria-pressed="true">Fotografía</button>
+  <button data-estilo="lidar" aria-pressed="false">Nube de puntos (LiDAR)</button>
   <button data-vuelo="h" aria-pressed="false">Horizontal</button>
   <button data-vuelo="v" aria-pressed="true">Vertical</button>
 </div>
 <div class="vuelo">
-<video controls playsinline preload="none" width="1080" height="1920" poster="vuelo/portada.jpg" src="vuelo/vuelo_sabana.mp4" aria-label="Vuelo sobre la tela y a través de sus capas: tela superior, cuerpo y tela inferior. Dura 66 segundos y lleva música, sin voz"></video>
+<video controls playsinline preload="none" width="1080" height="1920" poster="vuelo/portada.jpg" src="vuelo/vuelo_sabana.mp4?v=2" aria-label="Vuelo narrado sobre la tela y a través de sus capas: tela superior, cuerpo y tela inferior. Dura 66 segundos"></video>
 <div>
-<p>Un minuto de vuelo a ras de la tela. El positivo pasa a negativo y aparece el rostro; después la tela se dobla sobre el cuerpo y la cámara atraviesa las capas: tela, cuerpo y tela.</p>
-<p>La tela, el rostro y el relieve proceden de la fotografía. El volumen general, el contorno, los costados y la caída de la tela son calculados. Los hilos que se abren y la luz son un recurso visual.</p>
-<p class="suave">Las zonas punteadas son las quemadas, sin datos. La sangre y las manchas también dan relieve, aunque no sean forma del cuerpo.</p>
+<p>Un minuto de vuelo narrado, a ras de la tela. El rostro aparece en negativo; después la tela se dobla sobre el cuerpo y la cámara atraviesa las capas: tela, cuerpo y tela.</p>
+<p data-texto="sabana">La tela, el rostro y el relieve proceden de la fotografía. El volumen general, el contorno, los costados y la caída de la tela son calculados. Los hilos que se abren y la luz son un recurso visual.</p>
+<p data-texto="sabana" class="suave">Las zonas punteadas son las quemadas, sin datos. La sangre y las manchas también dan relieve, aunque no sean forma del cuerpo.</p>
+<p data-texto="lidar" hidden>No es un escaneo real de la Sábana: es una simulación con unos dos millones de puntos, hecha desde la fotografía y el modelo. Primero, el brillo de cada punto procede de la foto; después, el color indica la altura, del azul (lo más bajo) al rojo (lo más alto).</p>
+<p data-texto="lidar" hidden class="suave">En gris, las zonas quemadas, sin datos. El volumen general, el contorno y la caída de la tela son calculados.</p>
 </div>
 </div>
 <script>
-{const caja=document.querySelector('.vuelo'),v=caja.querySelector('video'),bs=[...document.querySelectorAll('[data-vuelo]')];
-const pon=h=>{const s=h?'_horizontal':'';v.pause();v.width=h?1920:1080;v.height=h?1080:1920;v.poster='vuelo/portada'+s+'.jpg';v.src='vuelo/vuelo_sabana'+s+'.mp4';caja.classList.toggle('ancho',h);bs.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.vuelo=='h')==h))};
-bs.forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')=='false')pon(b.dataset.vuelo=='h')});if(matchMedia('(min-width:761px)').matches)pon(true)}
+{const caja=document.querySelector('.vuelo'),v=caja.querySelector('video'),e={h:matchMedia('(min-width:761px)').matches,estilo:'sabana'};
+const pon=()=>{const s=e.h?'_horizontal':'',l=e.estilo=='lidar';v.pause();v.width=e.h?1920:1080;v.height=e.h?1080:1920;v.poster='vuelo/portada'+(l?'_lidar':'')+s+'.jpg';v.src='vuelo/vuelo_'+e.estilo+s+'.mp4?v=2';caja.classList.toggle('ancho',e.h);
+document.querySelectorAll('[data-vuelo]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.vuelo=='h')==e.h));
+document.querySelectorAll('[data-estilo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.estilo==e.estilo));
+caja.querySelectorAll('[data-texto]').forEach(p=>p.hidden=p.dataset.texto!=e.estilo)};
+document.querySelectorAll('[data-vuelo],[data-estilo]').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')=='true')return;if(b.dataset.vuelo)e.h=b.dataset.vuelo=='h';else e.estilo=b.dataset.estilo;pon()});if(e.h)pon()}
 </script>
 
 <h2>¿Se parece a la tela real?</h2>
