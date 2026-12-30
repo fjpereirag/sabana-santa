@@ -8,4 +8,4 @@ Es un único archivo, `index.html`, sin dependencias.
 
 ## Fotografía
 
-[Full length negatives of the shroud of Turin](https://commons.wikimedia.org/wiki/File:Full_length_negatives_of_the_shroud_of_Turin.jpg), Wikimedia Commons. Reproducción fotografiada en Saint-Sulpice, París; autor desconocido. Commons la marca como dominio público (PD-Art) y avisa de que en algunos países su reutilización puede estar restringida.
+[Full length negatives of the shroud of Turin](https://commons.wikimedia.org/wiki/File:Full_length_negatives_of_the_shroud_of_Turin.jpg), Wikimedia Commons. Giuseppe Enrie, 1931; reproducción fotografiada en Saint-Sulpice, París. Commons no indica el autor: la atribución se basa en la comparación con la [foto completa de Enrie](https://commons.wikimedia.org/wiki/File:Shroudofturin.jpg), con la que coinciden los pliegues de la tela. Commons la marca como dominio público (PD-Art) y avisa de que en algunos países su reutilización puede estar restringida.
