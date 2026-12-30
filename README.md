@@ -4,7 +4,7 @@ Página interactiva: https://fjpereirag.github.io/sabana-santa/
 
 Aplica a una fotografía real de la Síndone una ley que relaciona la claridad de la imagen con la distancia entre el cuerpo y la tela. De ahí salen el relieve, los dibujos, el corte lateral y el cuerpo en 3D. La forma de la tela es calculada. La propia página explica qué procede de la foto y qué es suposición.
 
-La página es un único archivo, `index.html`, sin dependencias. El vídeo del vuelo está en `vuelo/`.
+La página es un único archivo, `index.html`, sin dependencias. El vídeo del vuelo está en `vuelo/`, en vertical y en horizontal.
 
 ## Fotografía
 

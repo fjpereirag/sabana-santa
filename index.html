@@ -17,6 +17,7 @@ p{max-width:68ch;margin:0 0 16px}
 .suave{color:var(--suave)}
 canvas{display:block;max-width:100%}
 .vuelo{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;align-items:center;margin-top:20px}
+.vuelo.ancho{grid-template-columns:1fr;gap:20px}.vuelo.ancho video{aspect-ratio:16/9}
 .vuelo video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:4px}
 @media(max-width:760px){.vuelo{grid-template-columns:1fr;gap:20px}}
 #lienzo{width:100%;height:auto;margin-top:8px}
@@ -76,6 +77,10 @@ a{color:var(--lino)}
 </div>
 
 <h2>Vuelo sobre la Sábana</h2>
+<div class="barra">
+  <button data-vuelo="h" aria-pressed="false">Horizontal</button>
+  <button data-vuelo="v" aria-pressed="true">Vertical</button>
+</div>
 <div class="vuelo">
 <video controls playsinline preload="none" width="1080" height="1920" poster="vuelo/portada.jpg" src="vuelo/vuelo_sabana.mp4" aria-label="Vuelo sobre la tela y a través de sus capas: tela superior, cuerpo y tela inferior. Dura 66 segundos y lleva música, sin voz"></video>
 <div>
@@ -84,6 +89,11 @@ a{color:var(--lino)}
 <p class="suave">Las zonas punteadas son las quemadas, sin datos. La sangre y las manchas también dan relieve, aunque no sean forma del cuerpo.</p>
 </div>
 </div>
+<script>
+{const caja=document.querySelector('.vuelo'),v=caja.querySelector('video'),bs=[...document.querySelectorAll('[data-vuelo]')];
+const pon=h=>{const s=h?'_horizontal':'';v.pause();v.width=h?1920:1080;v.height=h?1080:1920;v.poster='vuelo/portada'+s+'.jpg';v.src='vuelo/vuelo_sabana'+s+'.mp4';caja.classList.toggle('ancho',h);bs.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.vuelo=='h')==h))};
+bs.forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')=='false')pon(b.dataset.vuelo=='h')});if(matchMedia('(min-width:761px)').matches)pon(true)}
+</script>
 
 <h2>¿Se parece a la tela real?</h2>
 <p>Aquí se mide el lienzo calculado. La postura está ajustada para acercarla a la Síndone; las longitudes salen de extender la tela calculada. La tela de abajo no termina plana: se recoge en los pies y sube tensa por las plantas, y ese tramo alarga la imagen dorsal. Al doblarse sobre los dedos, además, tapa la punta de los pies a la tela de arriba: es una suposición del modelo, coherente con que la imagen frontal se apague ahí.</p>
