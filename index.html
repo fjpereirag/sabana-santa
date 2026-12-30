@@ -73,7 +73,7 @@ a{color:var(--lino)}
 </div>
 
 <h2>¿Se parece a la tela real?</h2>
-<p>Aquí se mide el lienzo calculado. He ajustado la postura para acercarla a la Síndone; las longitudes salen de extender la tela calculada. La tela de abajo ya no termina plana: se recoge en los pies y sube tensa por las plantas, y ese tramo alarga la imagen dorsal. Al doblarse sobre los dedos, además, tapa la punta de los pies a la tela de arriba: es una suposición mía, coherente con que la imagen frontal se apague ahí.</p>
+<p>Aquí se mide el lienzo calculado. La postura está ajustada para acercarla a la Síndone; las longitudes salen de extender la tela calculada. La tela de abajo no termina plana: se recoge en los pies y sube tensa por las plantas, y ese tramo alarga la imagen dorsal. Al doblarse sobre los dedos, además, tapa la punta de los pies a la tela de arriba: es una suposición del modelo, coherente con que la imagen frontal se apague ahí.</p>
 <div class="tabla"><table><thead><tr><th>Medida</th><th>Modelo</th><th>Síndone (Fanti et al., 2010)</th></tr></thead><tbody id="medidas"></tbody></table></div>
 
 <h2>El corte que lo explica</h2>
@@ -83,7 +83,7 @@ a{color:var(--lino)}
 <p class="suave" style="margin-top:8px">En gris azulado, tramos quemados sin datos. La forma de la tela es calculada, porque la foto no la contiene; de ella depende el grosor general del cuerpo.</p>
 
 <h2>Boceto del cuerpo</h2>
-<p>Estos tres dibujos no usan mi modelo: cada trazo sale de la claridad de la fotografía de la Síndone, sin añadir rasgos. El papel rayado marca lo que destruyó el incendio, incluidos los hombros y los codos, que no he completado; el difuminado de los bordes es solo presentación.</p>
+<p>Estos tres dibujos no usan el cuerpo modelado: cada trazo sale de la claridad de la fotografía de la Síndone, sin añadir rasgos. El papel rayado marca lo que destruyó el incendio, incluidos los hombros y los codos, que no se han completado; el difuminado de los bordes es solo presentación.</p>
 <div class="dibujos">
 <figure><canvas id="bf" width="450" height="1597" role="img" aria-label="Dibujo a lápiz del cuerpo de frente, calculado desde la fotografía"></canvas><figcaption>De frente. Las bandas claras de los antebrazos son en buena parte sangre; el arco sobre los muslos, un cerco de agua</figcaption></figure>
 <figure><canvas id="bd" width="450" height="1645" role="img" aria-label="Dibujo a lápiz del cuerpo de espalda, calculado desde la fotografía"></canvas><figcaption>De espalda. La mancha clara de abajo es la planta ensangrentada del pie derecho</figcaption></figure>
@@ -103,7 +103,7 @@ a{color:var(--lino)}
 <p style="margin-top:16px">El relieve de la superficie sale de la foto. El volumen general, el contorno lateral y los costados no: la foto no los contiene, y los aportan la tela calculada y una anchura aproximada. La sangre y las manchas también crean bultos falsos.</p>
 
 <h2>El relieve de la Síndone auténtica</h2>
-<p>Aquí no interviene el cuerpo que he modelado. La misma ley se aplica a una fotografía real en negativo: cada punto claro se eleva y cada punto oscuro se hunde, hasta el alcance <i>D</i>₀ elegido arriba.</p>
+<p>Aquí no interviene el cuerpo modelado. La misma ley se aplica a una fotografía real en negativo: cada punto claro se eleva y cada punto oscuro se hunde, hasta el alcance <i>D</i>₀ elegido arriba.</p>
 <div class="barra">
   <button data-real="0" aria-pressed="true">Rostro</button><button data-real="1" aria-pressed="false">Cuerpo de frente</button><button data-real="2" aria-pressed="false">Cuerpo de espalda</button>
   <label>Suavizado <input autocomplete="off" type="range" id="suav" min="0.1" max="1.5" step="0.05" value="0.65"></label> <output id="oS"></output>
@@ -113,7 +113,7 @@ a{color:var(--lino)}
 <figure><canvas id="rlapiz" role="img" aria-label="Dibujo calculado a partir del relieve de la fotografía"></canvas><figcaption>Dibujo calculado desde su relieve</figcaption></figure>
 <figure class="ancho"><canvas id="r3" role="img" aria-label="Relieve tridimensional giratorio de la fotografía"></canvas><figcaption>Relieve en 3D: arrastra para girar</figcaption></figure>
 </div>
-<p style="margin-top:20px">He borrado las arrugas principales interpolando entre sus bordes, he rebajado el cerco de agua de las piernas, he atenuado las bandas de los hilos y he alisado el grano del lino. Las franjas quemadas están marcadas como zona sin datos: ahí se perdieron los hombros y parte de los brazos, y no los he rellenado. La sangre y las manchas de agua también son claras en el negativo, así que aparecen como falsos bultos. Además, una placa fotográfica no responde de forma lineal: las formas orientan, pero sus centímetros no son una medida.</p>
+<p style="margin-top:20px">Las arrugas principales se han borrado interpolando entre sus bordes; también se han rebajado el cerco de agua de las piernas, las bandas de los hilos y el grano del lino. Las franjas quemadas están marcadas como zona sin datos: ahí se perdieron los hombros y parte de los brazos, y no se han rellenado. La sangre y las manchas de agua también son claras en el negativo, así que aparecen como falsos bultos. Además, una placa fotográfica no responde de forma lineal: las formas orientan, pero sus centímetros no son una medida.</p>
 
 <h2>Las ecuaciones</h2>
 <div class="ec"><div><math><msub><mi>z</mi><mi>c</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><munder><mi>smax</mi><mi>i</mi></munder><mo>[</mo><msub><mi>c</mi><mi>i</mi></msub><mo>+</mo><msub><mi>p</mi><mi>i</mi></msub><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>|</mo><mi>x</mi><mo>/</mo><msub><mi>a</mi><mi>i</mi></msub><mo>|</mo></mrow><mi>n</mi></msup><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mo>]</mo></math></div><p><b>Cuerpo.</b> Tronco, cabeza y piernas son superelipses de anchura <i>a</i>, profundidad <i>p</i> y altura <i>c</i> variables; brazos y manos, cilindros redondeados. Un máximo suave los funde.</p></div>
@@ -123,7 +123,7 @@ a{color:var(--lino)}
 <div class="ec"><div><math><msub><mover><mi>z</mi><mo>^</mo></mover><mi>c</mi></msub><mo>=</mo><mi>s</mi><mo>−</mo><msub><mi>D</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>I</mi><mo>)</mo></math></div><p><b>Vuelta atrás.</b> Con la imagen y la tela se recupera el relieve. El error medio aparece en la tabla de medidas.</p></div>
 
 <h2>Lo que este modelo no dice</h2>
-<p>En la opción «Lienzo calculado», la anatomía es una elección mía, inspirada en la Síndone. De la fotografía de la tela salen el lienzo principal, los bocetos, el perfil del corte, el relieve de la superficie del cuerpo en 3D y el apartado «El relieve de la Síndone auténtica». En el lienzo calculado, las heridas están colocadas a mano. El valor inicial de <i>D</i>₀ y la tensión son hipótesis de trabajo, y por eso se pueden mover.</p>
+<p>En la opción «Lienzo calculado», la anatomía es una elección del modelo, inspirada en la Síndone. De la fotografía de la tela salen el lienzo principal, los bocetos, el perfil del corte, el relieve de la superficie del cuerpo en 3D y el apartado «El relieve de la Síndone auténtica». En el lienzo calculado, las heridas están colocadas a mano. El valor inicial de <i>D</i>₀ y la tensión son hipótesis de trabajo, y por eso se pueden mover.</p>
 <p>Que la ley funcione tampoco prueba el origen de la imagen. La datación por radiocarbono de 1988 dio 1260–1390; un análisis de 2019 discute su grado de confianza. En 2025, Cícero Moraes propuso que un bajorrelieve encaja mejor que un cuerpo, y otros autores le han respondido. Identificar al hombre de la Síndone con Jesús queda fuera de lo que puede calcular un modelo.</p>
 <p class="suave">Fuentes: <a href="https://commons.wikimedia.org/wiki/File:Shroudofturin.jpg">Fotografía usada para medir las marcas (Wikimedia Commons)</a> · <a href="https://commons.wikimedia.org/wiki/File:Full_length_negatives_of_the_shroud_of_Turin.jpg">Negativo usado para el relieve: reproducción fotografiada en Saint-Sulpice, París, autor desconocido, dominio público según Wikimedia Commons</a> · <a href="https://www.research.unipd.it/retrieve/e14fb267-8952-3de1-e053-1705fe0ac030/JIST4557%20rid.pdf">Fanti, Basso y Bianchini, 2010</a> · <a href="https://dx.doi.org/10.1364/AO.23.002244">Jackson, Jumper y Ercoline, 1984</a> · <a href="https://en.wikipedia.org/wiki/Radiocarbon_dating_of_the_Shroud_of_Turin">Datación por radiocarbono</a> · <a href="https://www.vaticannews.va/en/church/news/2026-02/shroud-turin-medieval-bas-relief-hypothesis-challenged.print.html">Debate sobre el bajorrelieve, Vatican News, 2026</a></p>
 </main>
@@ -317,7 +317,7 @@ function marcas(g,e,W){ // g: contexto; coordenadas foto -> lienzo
  // esquinas que faltan
  for(const[a,b]of[[3,41],[425,442]]){g.fillStyle='#e6dcc2';g.fillRect(X(b),0,(b-a)*e,8.2*e);g.strokeStyle='rgba(90,52,26,.6)';g.lineWidth=1;g.strokeRect(X(b),.5,(b-a)*e,8.2*e)}
  g.restore()}
-const PIES=['Frontal a la izquierda, dorsal a la derecha, cabeza con cabeza. Es el negativo invertido de tonos y de lados, como se vería la tela; he igualado la iluminación, y el color del lino es aproximado, porque la foto es en blanco y negro.','La placa tal como está en la fotografía, girada para unir las dos mitades por la cabeza. El cambio de luz en el centro es de la propia foto. Faltan unos 7 cm en cada extremo.','Imagen calculada con el modelo. Las quemaduras de 1532, los agujeros, los cercos de agua y la banda cosida están situados midiendo sobre una fotografía de la Síndone.'];
+const PIES=['Frontal a la izquierda, dorsal a la derecha, cabeza con cabeza. Es el negativo invertido de tonos y de lados, como se vería la tela; la iluminación está igualada, y el color del lino es aproximado, porque la foto es en blanco y negro.','La placa tal como está en la fotografía, girada para unir las dos mitades por la cabeza. El cambio de luz en el centro es de la propia foto. Faltan unos 7 cm en cada extremo.','Imagen calculada con el modelo. Las quemaduras de 1532, los agujeros, los cercos de agua y la banda cosida están situados midiendo sobre una fotografía de la Síndone.'];
 // La tela real: 6 px/cm; la foto abarca de 7 a 434,6 cm del largo y unos 106 cm del ancho
 function lienzoReal(){const cv=$('lienzo'),S=6,q=S/PX,W=Math.round(427.6*S),H=Math.round(930*q),c=document.createElement('canvas'),d=document.createElement('canvas');c.width=d.width=W;c.height=d.height=H;const g=c.getContext('2d',{willReadFrequently:true}),k=d.getContext('2d');
  for(const x of[g,k])x.imageSmoothingQuality='high';
